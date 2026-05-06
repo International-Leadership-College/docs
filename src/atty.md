@@ -5,7 +5,7 @@ title: Accessibility
 
 ## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Semantics
 
-Semantic structure is the foundation of web accessibility. It allows assistive technologies (like screen readers) to understand the structure and meaning of a page without relying on visual layout.
+**Semantic structure** is the foundation of web accessibility. It allows assistive technologies (like screen readers) to understand the structure and meaning of a page without relying on visual layout.
 
 A correct semantic structure should always be implemented before adding **ARIA** attributes or custom accessibility workarounds.
 
