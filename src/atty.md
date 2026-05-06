@@ -20,7 +20,7 @@ Correct semantic structure ensures that assistive technologies can build an accu
 
 ### 1.1 Landmarks
 
-Landmarks define the main regions of a page and allow users to navigate quickly using assistive technologies.
+**Landmarks** define the main regions of a page and allow users to navigate quickly using assistive technologies.
 
 Every page should include the following primary landmarks, when applicable:
 
@@ -39,7 +39,7 @@ Overuse of landmarks should be avoided because it can make navigation more confu
 
 ### 1.2 Interactive elements
 
-All interactive behavior must use native HTML elements whenever possible.
+**All interactive** behavior must use native HTML elements whenever possible.
 
 - Use `<button>` for actions (e.g., toggles, dialogs, dropdowns)
 - Use `<a>` for navigation between pages or sections
@@ -51,7 +51,7 @@ Custom interactive elements should only be created when absolutely necessary, an
 
 ### 1.3 Forms
 
-All form controls must be properly labeled to ensure they are accessible.
+**All form** controls must be properly labeled to ensure they are accessible.
 
 - Every input must have an associated `<label>`
 - Labels can be linked using for and id, or by wrapping the input inside the label
@@ -82,7 +82,7 @@ This is where **ARIA** comes in.
 
 **ARIA** allows developers to add roles, states, and properties to elements so that assistive technologies can understand them correctly. In simple terms, **ARIA** adds the missing meaning that HTML does not provide in these situations.
 
-You can think of **ARIA** as a communication layer between your UI and assistive technologies. It tells the browser, “this thing is a button,” or “this section is expanded,” or “this item is the current page,” even when the underlying HTML does not express that clearly.
+You can think of **ARIA** as a communication layer between your UI and assistive technologies. It tells the browser, **“this thing is a button,” or “this section is expanded,” or “this item is the current page,”** even when the underlying HTML does not express that clearly.
 
 ### 2.1 How ARIA works conceptually
 
@@ -102,7 +102,7 @@ For example, when a collapsible section is built with JavaScript, **ARIA** can c
 
 **ARIA** is powerful, but it is also easy to misuse.
 
-The most important rule is that **ARIA** is a supplement to HTML, not a replacement.
+The most important rule is that **ARIA** is a supplement to **HTML**, not a **replacement**.
 
 If HTML already provides the correct semantics, you must use it instead of **ARIA**.
 
@@ -128,17 +128,17 @@ Use native HTML first, then use **ARIA** only to refine or clarify meaning when 
 
 ### 3.1 Common ARIA attributes and their purpose
 
-**aria-label** is used when an element needs a label but does not have visible text. This is common for icon-only controls, such as social media links or buttons that only contain an SVG. It provides a name that screen readers can announce.
+**Aria-label** is used when an element needs a label but does not have visible text. This is common for icon-only controls, such as social media links or buttons that only contain an SVG. It provides a name that screen readers can announce.
 
-**aria-hidden="true"** is used to hide elements from assistive technologies. This is important for decorative content like icons or visual separators. Anything marked as hidden must not contain meaningful information, otherwise that information becomes inaccessible.
+**Aria-hidden="true"** is used to hide elements from assistive technologies. This is important for decorative content like icons or visual separators. Anything marked as hidden must not contain meaningful information, otherwise that information becomes inaccessible.
 
-**aria-current="page"** is used to indicate the current item within a set, such as the active page in a navigation menu or breadcrumb. This helps users understand their current location.
+**Aria-current="page"** is used to indicate the current item within a set, such as the active page in a navigation menu or breadcrumb. This helps users understand their current location.
 
-**aria-label** on landmarks is used when there are multiple regions of the same type. For example, if a page has more than one navigation area, labels like “Primary navigation” and “Breadcrumb” help distinguish them.
+**Aria-label** on landmarks is used when there are multiple regions of the same type. For example, if a page has more than one navigation area, labels like “Primary navigation” and “Breadcrumb” help distinguish them.
 
-**aria-expanded** is used for elements that show or hide content, such as dropdowns or accordions. It tells assistive technologies whether the content is currently visible or hidden, and must be updated dynamically.
+**Aria-expanded** is used for elements that show or hide content, such as dropdowns or accordions. It tells assistive technologies whether the content is currently visible or hidden, and must be updated dynamically.
 
-**aria-controls** defines a relationship between a control and the element it affects. For example, a button that opens a panel can use this attribute to indicate which panel it controls.
+**Aria-controls** defines a relationship between a control and the element it affects. For example, a button that opens a panel can use this attribute to indicate which panel it controls.
 
 ## 4. WAI-ARIA Roles
 
@@ -148,7 +148,7 @@ In standard HTML, most elements already come with built-in meaning. For example,
 
 Problems begin when developers build custom UI components using generic elements like `<div>` and `<span>`. Visually, these components may look like buttons, tabs, or menus, but to a screen reader they are just meaningless containers.
 
-WAI-ARIA roles exist to fix this gap.
+**WAI-ARIA** roles exist to fix this gap.
 
 By applying a role, you are explicitly telling assistive technologies how an element should be interpreted, regardless of what HTML element is used underneath.
 
@@ -172,14 +172,14 @@ Another important detail is how roles are processed. If multiple role values are
 
 The most important rule when working with roles is simple:
 
-If a native HTML element already provides the correct meaning, do not use ARIA to replace it.
+If a native HTML element already provides the correct meaning, do not use **ARIA** to replace it.
 
 **Bad Example** - `<button role="button">Submit</button>`
 **Good Example** - `<button>Submit</button>`
 
-Using ARIA in this way is redundant and can sometimes introduce conflicts or unexpected behavior.
+Using **ARIA** in this way is redundant and can sometimes introduce conflicts or unexpected behavior.
 
-ARIA should only be used when HTML does not provide a suitable semantic equivalent. It is a fallback tool, not a primary on
+**ARIA** should only be used when HTML does not provide a suitable semantic equivalent. It is a fallback tool, not a primary on
 
 ## 5. WAI-ARIA States and Properties
 
@@ -188,7 +188,7 @@ states and properties define what is happening to it.
 
 Modern interfaces are dynamic. Elements can expand, collapse, toggle, or change selection. These changes are often visual and driven by JavaScript, but assistive technologies cannot detect them unless that information is explicitly provided.
 
-This is where ARIA states and properties come in.
+This is where **ARIA** states and properties come in.
 
 ```
 <li role="menuitemcheckbox" aria-checked="true">
@@ -201,7 +201,7 @@ In this example:
 - The role defines the element as a checkable menu item
 - The aria-checked property communicates its current state
 
-Without aria-checked, a screen reader would not know whether the item is selected or not.
+Without **aria-checked**, a screen reader would not know whether the item is selected or not.
 
 States and properties allow you to communicate important interaction details such as:
 
@@ -225,9 +225,9 @@ Some states are automatically managed by the browser. These include
 1. Keyboard focus
 2. Text Selection
 
-These are called managed states, and they are exposed through CSS pseudo-classes like :focus.
+These are called **managed states**, and they are exposed through CSS pseudo-classes like :focus.
 
-ARIA introduces additional states that are not handled automatically. These are called unmanaged states, and developers must update them manually.
+**ARIA** introduces additional states that are not handled automatically. These are called unmanaged states, and developers must update them manually.
 
 Examples include:
 
@@ -241,7 +241,7 @@ Failing to do so results in incorrect information being communicated to assistiv
 
 ## 6. Using ARIA with CSS
 
-ARIA attributes can also be used as hooks for styling.
+**ARIA** attributes can also be used as hooks for styling.
 
 ```
 [aria-checked="true"] {
@@ -317,13 +317,13 @@ Use `:focus-visible` to apply focus styles only when needed, without affecting m
 
 ## 8. Form Errors and Validation
 
-Forms must clearly communicate errors and validation states to all users. This includes both visual users and users of assistive technologies.
+**Forms** must clearly communicate errors and validation states to all users. This includes both visual users and users of assistive technologies.
 
 1. Errors must be described in text, not just colors.
 2. Error messages must be associated with the relevant input.
 3. Inputs with error should be programmatically identifiable (e.g `aria-invalid=true`).
 
-When validation fails, move focus to the first invalid field, or provide a clear error summary at the top of form.
+When **validation fails**, move focus to the first invalid field, or provide a clear error summary at the top of form.
 
 Use `aria-live` regions to announce errors when they appear.
 
@@ -331,9 +331,9 @@ Do not rely on placeholder text or visual cues alone to communicate errors.
 
 ## 9. Contrast
 
-Text and interactive elements must have sufficient contrast against their background.
+Text and interactive elements **must have sufficient contrast** against their background.
 
-Low contrast makes content difficult or impossible to read for many users, including those with low vision or color blindness.
+**Low contrast** makes content difficult or impossible to read for many users, including those with low vision or color blindness.
 
 Minimum guidelines:
 
@@ -347,11 +347,11 @@ When in doubt, use tools to verify contrast ratios.
 
 ## 10. Skip Links
 
-Skip links allow keyboard users to bypass repetitive navigation and go directly to the main content.
+**Skip links** allow keyboard users to bypass repetitive navigation and go directly to the main content.
 
 This is especially important for users who navigate using the keyboard or screen readers.
 
-Every page should include a skip link as the first focusable element.
+Every pages should include a skip link as the first focusable element.
 
 ```html
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -385,4 +385,4 @@ Using ARIA incorrectly can create a misleading experience for assistive technolo
 
 If a component cannot be implemented fully with correct roles, states, keyboard behavior, and focus management, it should not use ARIA.
 
-Always prefer no ARIA over broken ARIA.
+**Always prefer no ARIA over broken ARIA**.
