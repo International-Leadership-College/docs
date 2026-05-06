@@ -128,17 +128,17 @@ Use native HTML first, then use **ARIA** only to refine or clarify meaning when 
 
 ### 3.1 Common ARIA attributes and their purpose
 
-**Aria-label** is used when an element needs a label but does not have visible text. This is common for icon-only controls, such as social media links or buttons that only contain an SVG. It provides a name that screen readers can announce.
+**aria-label** is used when an element needs a label but does not have visible text. This is common for icon-only controls, such as social media links or buttons that only contain an SVG. It provides a name that screen readers can announce.
 
-**Aria-hidden="true"** is used to hide elements from assistive technologies. This is important for decorative content like icons or visual separators. Anything marked as hidden must not contain meaningful information, otherwise that information becomes inaccessible.
+**aria-hidden="true"** is used to hide elements from assistive technologies. This is important for decorative content like icons or visual separators. Anything marked as hidden must not contain meaningful information, otherwise that information becomes inaccessible.
 
-**Aria-current="page"** is used to indicate the current item within a set, such as the active page in a navigation menu or breadcrumb. This helps users understand their current location.
+**aria-current="page"** is used to indicate the current item within a set, such as the active page in a navigation menu or breadcrumb. This helps users understand their current location.
 
-**Aria-label** on landmarks is used when there are multiple regions of the same type. For example, if a page has more than one navigation area, labels like “Primary navigation” and “Breadcrumb” help distinguish them.
+**aria-label** on landmarks is used when there are multiple regions of the same type. For example, if a page has more than one navigation area, labels like “Primary navigation” and “Breadcrumb” help distinguish them.
 
-**Aria-expanded** is used for elements that show or hide content, such as dropdowns or accordions. It tells assistive technologies whether the content is currently visible or hidden, and must be updated dynamically.
+**aria-expanded** is used for elements that show or hide content, such as dropdowns or accordions. It tells assistive technologies whether the content is currently visible or hidden, and must be updated dynamically.
 
-**Aria-controls** defines a relationship between a control and the element it affects. For example, a button that opens a panel can use this attribute to indicate which panel it controls.
+**aria-controls** defines a relationship between a control and the element it affects. For example, a button that opens a panel can use this attribute to indicate which panel it controls.
 
 ## 4. WAI-ARIA Roles
 

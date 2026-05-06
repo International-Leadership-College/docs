@@ -14,7 +14,20 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+
       - run: npm ci
       - name: Check formatting
         run: npm run format:check
       - run: npm run build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    if: github.ref == 'refs/heads/main' && github.actor == 'mthtclone'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        run: npx vercel --prod --token ${{ secrets.VERCEL_TOKEN }}
