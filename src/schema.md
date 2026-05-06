@@ -1,5 +1,5 @@
 ---
-title: Site-Wide Structured Data Architecture for International Leadership Collège
+title: Site-Wide Structured Data Architecture for International Leadership Collège (Draft)
 layout: layouts/doc.njk
 ---
 
@@ -7,7 +7,7 @@ This document defines the structured data (JSON-LD) architecture used across the
 
 The goal of this system is not only SEO compliance, but entity consolidation so that International Leadership Collège is understood by search engines as a single authoritative organization with clearly connected web properties, locations, and informational pages.
 
-### Core Entity Model
+### 1. Core Entity Model
 
 At the center of this architecture is one principle: everything connects back to a single canonical institution entity.
 
@@ -31,7 +31,7 @@ This `@id` acts as the global identity key across the entire site. Every schema 
 
 This ensures that Google does not treat pages as separate entities, but instead consolidates all signals under one institutional identity.
 
-### Website Layer (Root Graph Node)
+### 2. Website Layer (Root Graph Node)
 
 Every page on the site is connected through a shared WebSite entity. This represents the domain-level structure and serves as a parent container for all web pages
 
@@ -49,7 +49,7 @@ Every page on the site is connected through a shared WebSite entity. This repres
 
 The `WebSite` node ensures that all pages belong to a unified digital ecosystem rather than independent documents.
 
-### WebPage Layer (Page-Level Identity)
+### 3. WebPage Layer (Page-Level Identity)
 
 Each page defines itself as a WebPage entity. This layer describes the page’s purpose while linking it to both the website and the institution.
 
@@ -75,7 +75,7 @@ A standard page structure follows this pattern:
 
 This tri-linking approach strengthens entity clarity for search engines.
 
-### Supporting Entities
+### 4. Supporting Entities
 
 #### ContactPoint
 

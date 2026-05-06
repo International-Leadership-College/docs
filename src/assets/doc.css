@@ -33,6 +33,10 @@
   --color-active: #2a2a2a;
   --color-focus-ring: #58a6ff;
 
+  --issue: #2383e9;
+  --archived: #ffe32e;
+  --merged: #87a6d9;
+
   --font-family-base:
     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-family-mono:
@@ -68,6 +72,10 @@ body {
   color: var(--color-text-primary);
   background-color: #000;
   line-height: 1.6;
+}
+
+ul {
+  list-style-type: square;
 }
 
 #backdrop {
@@ -115,47 +123,81 @@ body {
 
 .doc-page {
   display: grid;
-  grid-template-columns: 260px 1fr 240px;
+  grid-template-columns: 300px auto;
   gap: 24px;
-  max-width: 1400px;
   margin: 0 auto;
   padding: 24px;
 }
 
 .doc-links {
-  border-bottom: 1px solid white;
-}
-
-.sidebar {
   position: sticky;
-  top: 72px;
-  align-self: start;
-  padding: 16px;
-  height: 100vh;
-  border-right: 1px solid var(--color-text-muted);
+  top: 0;
+  z-index: 1000;
+
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.27);
 }
 
-.sidebar ul {
+.doc-links ul {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+
+  align-items: stretch;
 }
 
-.sidebar li {
-  transition: transform 0.1s ease;
+.doc-links li {
+  position: relative;
+  display: flex;
 }
 
-.sidebar a {
+.doc-links li a {
   display: block;
-  padding: 8px 10px;
+
+  padding: 10px 14px;
+
   text-decoration: none;
-  color: var(--color-text-primary);
-  font-size: 17px;
-  transition: 0.15s ease;
+  font-size: 14px;
+  font-weight: 500;
+
+  color: #fff;
+  transition: all 0.2s ease;
+
+  width: 100%;
 }
 
-.sidebar li:hover {
-  background-color: #2222228f;
+.doc-links li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.doc-links li.active a {
+  background: #fff;
+  color: #111;
+
+  position: relative; 
+}
+
+.doc-links li.active::after {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+
+  width: 0;
+  height: 0;
+
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 6px solid #fff;
 }
 
 .markdown-content {
@@ -164,7 +206,6 @@ body {
 }
 
 .content-desc {
-  max-width: 820px;
   margin: 0 auto;
 }
 
@@ -202,7 +243,6 @@ pre {
   background: #0b1020;
   color: #e5e7eb;
   padding: 14px;
-  border-radius: 10px;
   overflow-x: auto;
   margin: 16px 0;
 }
@@ -227,7 +267,7 @@ p code {
   padding: 20px;
   overflow-y: auto;
   height: 600px;
-  border-left: 1px solid var(--color-text-muted);
+  border-right: 1px solid var(--color-text-muted);
 }
 
 .right-sidebar h3 {
@@ -275,7 +315,6 @@ p code {
   margin-left: 14px;
   padding-left: 10px;
   padding-bottom: 8px;
-  border-left: 3px solid var(--color-text-muted);
   opacity: 0.85;
 }
 
@@ -285,7 +324,7 @@ p code {
   margin-left: 30px;
   padding-left: 10px;
   padding-bottom: 8px;
-  border-left: 2px solid var(--color-text-muted);
+  border-left: 1px solid var(--color-text-muted);
   opacity: 0.85;
 }
 
@@ -502,8 +541,7 @@ p code {
 }
 
 .issue-tag.archived {
-  color: #ffe32e;
-  border-bottom: 1px dotted #ffe32e;
+  color: #ffe32e !important;
 }
 
 .issue-tag:hover {
@@ -539,7 +577,7 @@ p code {
 }
 
 .build-success:hover::after {
-  content: "Build passed";
+  content: 'Build passed';
   position: absolute;
   margin-left: 10px;
   font-size: 0.75rem;
@@ -547,7 +585,7 @@ p code {
 }
 
 .build-failed:hover::after {
-  content: "Build failed";
+  content: 'Build failed';
   position: absolute;
   margin-left: 10px;
   font-size: 0.75rem;
@@ -561,13 +599,29 @@ p code {
   font-size: 0.75rem;
   font-weight: 500;
 
-  color: #475569;
-  background: #f1f5f9;
+  color: #000000;
+  background: rgb(225, 225, 225);
 
   padding: 2px 6px;
   border-radius: 4px;
 
   border: 1px solid #e2e8f0;
+}
+
+.branch-merge {
+  display: inline-block;
+  margin-left: 8px;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  color: #ffffff;
+  background: #001e3c;
+
+  padding: 2px 6px;
+  border-radius: 4px;
+
+  border: 1px solid #001e3c;
 }
 
 .external_link::after {
@@ -582,6 +636,13 @@ p code {
   background-repeat: no-repeat;
 
   vertical-align: text-bottom;
+}
+
+.emphasis {
+  box-shadow: 8px 10px 0px 0px #ffe200;
+  background-color: var(--color-surface);
+  padding: 10px;
+  margin-bottom: 2rem;
 }
 
 /* =========================

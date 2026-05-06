@@ -3,7 +3,7 @@ layout: layouts/doc.njk
 title: Accessibility
 ---
 
-## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Semantics
+## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Semantics
 
 Semantic structure is the foundation of web accessibility. It allows assistive technologies (like screen readers) to understand the structure and meaning of a page without relying on visual layout.
 
@@ -18,7 +18,7 @@ All pages must follow a clear and logical document structure:
 
 Correct semantic structure ensures that assistive technologies can build an accurate outline of the page.
 
-### Landmarks
+### 1.1 Landmarks
 
 Landmarks define the main regions of a page and allow users to navigate quickly using assistive technologies.
 
@@ -37,7 +37,7 @@ Additional landmarks using `role="region"` should only be used when:
 
 Overuse of landmarks should be avoided because it can make navigation more confusing instead of easier.
 
-### Interactive elements
+### 1.2 Interactive elements
 
 All interactive behavior must use native HTML elements whenever possible.
 
@@ -49,7 +49,7 @@ This ensures keyboard support, focus handling, and screen reader behavior work b
 
 Custom interactive elements should only be created when absolutely necessary, and **_must fully replicate native behavior_**.
 
-### Forms
+### 1.3 Forms
 
 All form controls must be properly labeled to ensure they are accessible.
 
@@ -60,7 +60,7 @@ All form controls must be properly labeled to ensure they are accessible.
 
 This ensures screen readers can correctly announce form fields and their purpose.
 
-## ARIA (Accessible Rich Internet Applications)
+## 2. ARIA (Accessible Rich Internet Applications)
 
 **ARIA** is a set of attributes that helps assistive technologies understand the meaning, structure, and behavior of web content when native HTML alone is not enough.
 
@@ -84,7 +84,7 @@ This is where **ARIA** comes in.
 
 You can think of **ARIA** as a communication layer between your UI and assistive technologies. It tells the browser, “this thing is a button,” or “this section is expanded,” or “this item is the current page,” even when the underlying HTML does not express that clearly.
 
-### How ARIA works conceptually
+### 2.1 How ARIA works conceptually
 
 When a page is loaded, the browser (user agent) builds a representation of the page and exposes it to the operating system’s accessibility API. Assistive technologies like screen readers then read from that API.
 
@@ -98,7 +98,7 @@ This information allows assistive technologies to present content properly and e
 
 For example, when a collapsible section is built with JavaScript, **ARIA** can communicate whether it is currently expanded or collapsed. Without that, a screen reader user would have no idea what is happening.
 
-### Why ARIA must be used carefully
+### 2.2 Why ARIA must be used carefully
 
 **ARIA** is powerful, but it is also easy to misuse.
 
@@ -115,7 +115,7 @@ This is because native HTML elements come with built-in behavior, keyboard suppo
 
 If you misuse **ARIA**, you can actually make accessibility worse instead of better.
 
-## Core ARIA principles
+## 3. Core ARIA principles
 
 **ARIA** should only be used when there is a clear gap that HTML cannot solve.
 
@@ -126,7 +126,7 @@ Do not add **ARIA** just for the sake of it. If an element already has correct s
 Because of this, the best practice is always:
 Use native HTML first, then use **ARIA** only to refine or clarify meaning when needed.
 
-### Common ARIA attributes and their purpose
+### 3.1 Common ARIA attributes and their purpose
 
 **aria-label** is used when an element needs a label but does not have visible text. This is common for icon-only controls, such as social media links or buttons that only contain an SVG. It provides a name that screen readers can announce.
 
@@ -140,7 +140,7 @@ Use native HTML first, then use **ARIA** only to refine or clarify meaning when 
 
 **aria-controls** defines a relationship between a control and the element it affects. For example, a button that opens a panel can use this attribute to indicate which panel it controls.
 
-## WAI-ARIA Roles
+## 4. WAI-ARIA Roles
 
 A **WAI-ARIA role** defines what an element is supposed to represent in the user interface.
 
@@ -181,7 +181,7 @@ Using ARIA in this way is redundant and can sometimes introduce conflicts or une
 
 ARIA should only be used when HTML does not provide a suitable semantic equivalent. It is a fallback tool, not a primary on
 
-## WAI-ARIA States and Properties
+## 5. WAI-ARIA States and Properties
 
 If roles define what something is,
 states and properties define what is happening to it.
@@ -216,7 +216,7 @@ If a dropdown opens visually but aria-expanded remains "false", the interface be
 
 This is one of the most common accessibility failures in modern web applications.
 
-### Managed vs. Unmanaged States
+### 5.1 Managed vs. Unmanaged States
 
 Not all states need to be handled manually.
 
@@ -239,7 +239,7 @@ If these are used, your JavaScript must update them whenever the UI changes.
 
 Failing to do so results in incorrect information being communicated to assistive technologies.
 
-## Using ARIA with CSS
+## 6. Using ARIA with CSS
 
 ARIA attributes can also be used as hooks for styling.
 
@@ -253,7 +253,7 @@ This allows visual styling to stay in sync with accessibility state without requ
 
 > However, styling alone is not enough. ARIA must always reflect real interaction state, not just visual appearance.
 
-## Managing Focus and Keyboard Navigation
+## 7. Managing Focus and Keyboard Navigation
 
 Accessibility is not only about structure and meaning. It is also about how users interact with the interface.
 
@@ -271,7 +271,7 @@ Problems arise when building custom components.
 
 Elements like tab systems, dropdown menus, and expandable panels often require custom interaction patterns. These patterns must be implemented manually to remain accessible.
 
-### Keyboard Access
+### 7.1 Keyboard Access
 
 All functionality must be fully operable using a keyboard.
 
@@ -294,7 +294,7 @@ Custom components must implement full keyboard interaction patterns, including (
 
 If a feature cannot be used with a keyboard, it is not accessible.
 
-### Focus Visibility
+### 7.2 Focus Visibility
 
 Keyboard users rely on visible focus indicators to understand where they are on the page.
 
@@ -315,7 +315,7 @@ Use `:focus-visible` to apply focus styles only when needed, without affecting m
 }
 ```
 
-## Form Errors and Validation
+## 8. Form Errors and Validation
 
 Forms must clearly communicate errors and validation states to all users. This includes both visual users and users of assistive technologies.
 
@@ -329,7 +329,7 @@ Use `aria-live` regions to announce errors when they appear.
 
 Do not rely on placeholder text or visual cues alone to communicate errors.
 
-## Contrast
+## 9. Contrast
 
 Text and interactive elements must have sufficient contrast against their background.
 
@@ -345,7 +345,7 @@ Do not rely on color alone to convey meaning.
 
 When in doubt, use tools to verify contrast ratios.
 
-## Skip Links
+## 10. Skip Links
 
 Skip links allow keyboard users to bypass repetitive navigation and go directly to the main content.
 

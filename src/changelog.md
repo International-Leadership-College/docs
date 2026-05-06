@@ -36,25 +36,36 @@ Changes/commits for the internal documentation itself does not belong here.
 
 ---
 
-## April 29, 2026 
+## March 2, 2026
+
+<div class="branch-merge">from mthtclone/2025-05-02-single-update-readme-file -> main</div>
+
+- <a class="issue-merge">Merge pull request #60 from ILC-IT-department/mthtclone/2026-05-02-single-update-readme-file</a><span class="build-success"></span>
+  - Refer to Pull Request <a href="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/pull/60"> "add general setup instructions in README.md and .vscode/ config folder" #60 </a>
+
+<div class="branch-tag">on mthtclone/2025-05-02-single-update-readme-file</div>
+
+- <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/commit/5f9110a7c1c9b52d9decd0a6530f4b77c95ffc56"> add general setup instructions in README.md and .vscode/ config folder </a> <span class="build-success"></span>
+
+## April 29, 2026
 
 <div class="branch-tag">direct on main</div>
 
-- <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/commit/37fee423289c51aa7a4525efa8c8458ba09c5783"> fix: format HTML files and with Prettier </a> <span class="build-success"></span>  
+- <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/commit/37fee423289c51aa7a4525efa8c8458ba09c5783"> fix: format HTML files and with Prettier </a> <span class="build-success"></span>
 
 <div class="branch-tag">direct on main</div>
 
-- <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/commit/b903d96d6fd82c4872f2863fae090c727e512731"> fix: npm ci failure caused by mismatched package-lock.json and transitive dependencies and remove vendor/ from git tracking</a>  <span class="build-failed"></span>
+- <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/commit/b903d96d6fd82c4872f2863fae090c727e512731"> fix: npm ci failure caused by mismatched package-lock.json and transitive dependencies and remove vendor/ from git tracking</a> <span class="build-failed"></span>
 
-<div class="branch-tag">from experimental -> on main</div>
+<div class="branch-merge">from experimental -> on main</div>
 
-- <a class="issue-merge" href="https://github.com/ILC-IT-department/ILC-Website/commit/c53cd3753319d38f932a3840f94ebc405073c4b5"> Merge pull request #55 from ILC-IT-department/experimental </a>  <span class="build-failed"></span>
-    - Refer to Pull Request <a href="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/pull/55"> "4/29/2026/ batch update" #55 </a>
+- <a class="issue-merge" href="https://github.com/ILC-IT-department/ILC-Website/commit/c53cd3753319d38f932a3840f94ebc405073c4b5"> Merge pull request #55 from ILC-IT-department/experimental </a> <span class="build-failed"></span>
+  - Refer to Pull Request <a href="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/pull/55"> "4/29/2026/ batch update" #55 </a>
 
----
 <div class="branch-tag"> on experimental </div>
 
 [Batch Update] <span class="build-failed"></span>
+
 - Make a custom redirect page for form confirmation <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/issues/8">issue #8</a>
 - Refine navbar.vue with secondary navbar (this is version 1) <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/issues/23">issue #23</a>
 - Breadcrumb Navigation <a class="issue-tag" href="https://github.com/ILC-IT-department/ILC-Website/issues/34">issue #34</a>

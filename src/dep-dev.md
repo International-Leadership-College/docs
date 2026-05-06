@@ -3,7 +3,9 @@ layout: layouts/doc.njk
 title: Development
 ---
 
-## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Network Dependency Graph (Draft)
+# Performance and Optimization
+
+## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Network Dependency Graph (Draft)
 
 **The Network Dependency Graph** represents the full chain of resources required for a webpage to load and render, including all direct and indirect network requests made during the initial page load. <span class="tag k"></span> This includes HTML, CSS, JavaScript, fonts, images, third-party scripts, and any additional assets that are fetched as a result of those initial resources executing.
 
@@ -17,7 +19,7 @@ From an optimization standpoint, the Network Dependency Graph is critical becaus
 
 Poor dependency design can negate the benefits of minification, compression, or caching, while a well-structured dependency graph can significantly improve performance even without aggressive optimization techniques.
 
-### Measurement
+### 1.1 Measurement
 
 **The Network Dependency Graph** can be analyzed using performance auditing tools that simulate how a browser loads and processes a page. One of the primary tools for this is **Lighthouse**, which is integrated into Chrome DevTools. <span class="tag t"></span>
 
@@ -31,7 +33,7 @@ Together, these tools make it possible to reconstruct and understand the effecti
 
 [PageSpeed Insight](https://pagespeed.web.dev/){.link-special}
 
-### Optimization
+### 1.2 Optimization
 
 Optimizing the **Network Dependency Graph** involves reducing unnecessary complexity in how resources are discovered, loaded, and executed. The primary goal is to minimize chained or sequential dependencies so that the browser can retrieve and render critical resources as early and efficiently as possible. <span class="tag k"></span> This often involves reducing reliance on runtime-loaded scripts that trigger further network requests, and instead favoring build-time resolution of dependencies where possible.
 
@@ -283,7 +285,7 @@ When the filename changes, the browser treats it as a completely new resource, e
 
 </div>
 
-## Accessibility
+## 2. Accessibility
 
 **Accessibility** means designing and building the website so that everyone can use it, including people with disabilities. This includes users who rely on screen readers, keyboard navigation, voice control, or other assistive technologies.
 
@@ -306,7 +308,7 @@ Accessibility is treated as a core requirement of the project. The goal is to en
 
 The implementation follows a structured and practical approach to avoid unnecessary complexity while still meeting essential accessibility standards.
 
-### Scope
+### 2.1 Scope
 
 The implementation is guided by a set of constraints to maintain focus and efficiency.
 
@@ -318,11 +320,11 @@ This accessibility section deserves its own dedicated space, where we explain fu
 
 [Accessibility Guidelines](/atty/){.link-card}
 
-## CSS Styling Guidelines
+## 3. CSS Styling Guidelines
 
 This section defines the styling system used across the project. It establishes how structure, typography, layout, and reusable patterns should be handled to keep the codebase consistent, scalable, and easy to maintain.
 
-### Styling Philosophy
+### 3.1 Styling Philosophy
 
 The CSS architecture follows a layered approach. Each layer has a clear responsibility and should not overlap with others.
 
@@ -330,7 +332,7 @@ The goal is to separate _layout_, _typography_, and _component-specific styling_
 
 Instead of writing repeated styles in every section, shared patterns are abstracted into base classes, while page-specific classes handle structure and positioning.
 
-### Base Layer System
+### 3.2 Base Layer System
 
 The base layer is the foundation of all styling. It defines reusable rules that apply globally across the site.
 
@@ -412,7 +414,7 @@ Buttons follow a shared `.btn` base class so that interaction styles remain cons
 
 These base classes should never contain page-specific styling. They are strictly reusable building blocks.
 
-### Component Structure
+### 3.3 Component Structure
 
 Each page section is treated as a standalone component. Components are responsible for layout and structural design only, not global typography or reusable styling rules.
 
@@ -437,7 +439,7 @@ Inside each component, child elements describe their role within that section ra
 
 The responsibility of a component is to define how content is arranged, not how text or images are styled globally.
 
-### Typography Rules
+### 3.4 Typography Rules
 
 Typography is never hardcoded inside individual components unless it is a rare exception.
 
@@ -447,7 +449,7 @@ If a component requires slight variation, it should extend a base class rather t
 
 This prevents duplication of font rules and avoids inconsistencies between sections.
 
-### Layout Rules
+### 3.5 Layout Rules
 
 Spacing between sections should be controlled using the .section class rather than repeated padding declarations in every component.
 
@@ -455,7 +457,7 @@ Flexbox utilities should be used for alignment instead of redefining display rul
 
 Each component is responsible for its internal layout only. Global spacing and structure should always be inherited from base utilities.
 
-### Naming Conventions
+### 3.6 Naming Conventions
 
 All class names must be lowercase and use a consistent structured format.
 
@@ -465,7 +467,7 @@ Component names describe meaning, not layout artifacts. Names like `div1`, `text
 
 Instead, naming should reflect purpose, such as `about__intro`, `about__research`, or `about__cta`.
 
-### When adding new pages...
+### 3.7 When adding new pages...
 
 As the project grows, new pages should reuse the existing base system rather than introducing new styling patterns.
 
@@ -473,7 +475,7 @@ Before writing new CSS, the first step should always be checking whether a base 
 
 If new patterns are introduced, they should be added to the base layer only if they are truly reusable across multiple sections or pages.
 
-## Code Quality
+## 4. Code Quality
 
 The project uses two separate systems to keep the code clean and consistent.
 
@@ -488,7 +490,7 @@ This means Vue is applied in smaller, embedded sections rather than controlling 
 [Vue 3 Guide](https://vuejs.org/guide/introduction.html){.link-special}
 [Progressive Enhancement (MDN)](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement){.link-special}
 
-### ESLint
+### 4.1 ESLint
 
 **ESLint** is a static analysis tool. It reads your code and reports problems, but it does not automatically rewrite your code unless explicitly told to do so.
 
@@ -593,7 +595,7 @@ The node_modules folder is excluded because it contains external dependencies. T
 
 Minified vendor scripts are also ignored because they are compressed production files from external libraries. Running linting on them would produce irrelevant warnings and would not improve code quality.
 
-### Prettier
+### 4.2 Prettier
 
 **Prettier** is responsible only for formatting. It does not check for bugs or enforce coding logic. It simply rewrites code so that it follows a consistent visual structure.
 
@@ -639,7 +641,7 @@ This disables **ESLint** rules that would interfere with **Prettier’s** format
 
 [ESLint + Prettier integration guide](https://prettier.io/docs/en/integrating-with-linters.html){.link-special}
 
-### Pre-Commit
+### 4.3 Pre-Commit
 
 The project uses a pre-commit enforcement to ensure that all code committed to the respository meets the required quality and formatting standards.
 
@@ -699,7 +701,7 @@ This configuration makes sure that only `.js` and `.vue` files are processed. **
 
 The use of staged files is critical for performance. Instead of scanning the entire project, only files being committed are processed.
 
-### Project Specific Convention
+### 4.4 Project Specific Convention
 
 The project uses a custom convention for Vue components that differs from standard Vue practices.
 
@@ -709,7 +711,7 @@ This approach is intentional because Vue is being used in a progressive enhancem
 
 To support this, **ESLint** rules are adjusted so that this naming convention does not trigger warnings or errors.
 
-## Dependency Management (Dependabot)
+## 5. Dependency Management (Dependabot)
 
 The project uses Dependabot to automatically monitor and update project dependencies.
 
@@ -736,7 +738,7 @@ updates:
         update-types: ['version-update:semver-major']
 ```
 
-### Configuration
+### 5.1 Configuration
 
 The configuration defines how Dependabot behaves when scanning and updating dependencies.
 
@@ -773,7 +775,7 @@ For additional configuration options and advanced usage, refer to the documentat
 
 [Official Dependabot Documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file){.link-special}
 
-## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Vite Bundling
+## 6. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Vite Bundling
 
 The build system uses Vite strictly as a **bundler**. That means it takes your raw project files and turns them into a final, optimized version that a browser can load efficiently.
 
@@ -828,7 +830,7 @@ The important thing to understand is that dist is not meant to be edited manuall
 [Vite Documentation](https://vite.dev/guide/){.link-special}
 [Vite Build Guide](https://vite.dev/guide/build.html){.link-special}
 
-## Post-Processing
+## 7. Post-Processing
 
 This section describes everything that happens after Vite finishes building the project. It explains what runs, why it exists, how each script behaves, and what the final output is used for.
 
@@ -856,7 +858,7 @@ The post-processing system consists of multiple scripts:
 
 Each script is executed in order and is designed to be **idempotent**, meaning it only performs work when necessary.
 
-### HTML Link Processing
+### 7.1 HTML Link Processing
 
 Last Update on 4/18/2026{.date}
 
@@ -894,13 +896,11 @@ This avoids reprocessing unchanged files, which is critical when working with a 
 
 This step is not a link validator. It does not check whether routes exist or are reachable; it only ensures that internal links are correctly formatted for the production routing model before deployment.
 
-### **Sitemap Generation**
+### 7.2 **Sitemap Generation**
 
-Last Update on 4/18/2026{.date}
+Last Update on 5/4/2026{.date}
 
 After link processing is completed, the system generates a sitemap.xml file inside the dist/ directory.
-
-The sitemap is built from a predefined set of routes that represent the public-facing structure of the website. These routes are defined at build time and reflect the intended navigation structure exposed to users and search engines.
 
 The sitemap is built from a predefined set of routes that represent the public-facing structure of the website. These routes are defined at build time and reflect the intended navigation structure exposed to users and search engines.
 
@@ -922,32 +922,11 @@ The sitemap is primarily used for search engines and external auditing tools. It
 
 It is not required for the site to function. If generation fails or is skipped, the website will still operate normally, but search engine visibility and structural discovery may be reduced.
 
-## Crafting New Scripts
+## x.x Crafting New Scripts
 
-When extending the pipeline, follow these principles to maintain performance and reliability:
+Moved to "Contribution"{.date}
 
-- Each script should do one task only. Avoid combining unrelated logic.
-- Avoid unnecessary computation: use file hashes (MD5 or similar) to
-  detect changes, store cache in a dedicated folder (not root), skip
-  processing when inputs are unchanged.
-- Disk operations are expensive:
-  do not read/write files unless necessary, compare content before
-  writing, batch operations when possible.
-- Always write files safely.
-  Write to a temporary file, and replace the original file only after
-  success. This prevents corruption in case of crashes or
-  interruptions.
-- Running a script multiple times should not change the result after the first successful run.
-- Name scripts sequentially (`1_`, `2_`, `3_`, etc.), and add them to `0_startup.py`.
-- Ensure failure stops the pipeline.
-
-#### Supplementary Readings
-
-[Single Responsibility Principle](https://en.wikipedia.org/wiki/Single-responsibility_principle){.link-special}
-[Atomic file write concept](https://en.wikipedia.org/wiki/Atomic_commit#File_systems){.link-special}
-[Idempotence in computing](https://en.wikipedia.org/wiki/Idempotence){.link-special}
-
-## Github Actions
+## 8. Github Actions
 
 Last Updated on 4/19/2026{.date}
 
@@ -959,7 +938,7 @@ A workflow in GitHub Actions is defined using a YAML file placed inside the .git
 
 Workflows are triggered by events. For example, the build workflow in this project runs automatically whenever code is pushed to the main branch or when a pull request is opened.
 
-### Current Build Workflow
+### 8.1 Current Build Workflow
 
 Last Updated on 4/19/2026{.date}
 
@@ -1047,7 +1026,7 @@ Workflow chaining and advanced orchestration (such as separate validation or per
 
 </div>
 
-## Google Material Icons
+## 9. Google Material Icons
 
 All icons used on the website are sourced from <a href="" class="external_link">Google Material Icons</a>. For consistency across the site, maintainers should use icons from this library whenever possible.
 
@@ -1125,7 +1104,7 @@ Under no circumstances should custom icons be created, modified, or substituted 
 
 </div>
 
-## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Backup
+## 10. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Backup
 
 It is important to note that build artifacts (build bundles and generated output files hosted on the server) are not intended to be backed up. These files are optimized, minified, and automatically generated during the build process.
 
@@ -1156,7 +1135,7 @@ Additionally, local backups or mirrored copies of the repository may be maintain
 
 </div>
 
-### Backup Schedule
+### 10.1 Backup Schedule
 
 Backups should be performed regularly to ensure that the latest working state of the project is always recoverable.
 

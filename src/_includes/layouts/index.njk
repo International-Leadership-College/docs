@@ -12,64 +12,34 @@
 
   <main class="page">
 
-    <div class="title">
-      {{ title }}
-    </div>
+    <header class="header">
+      <h1 class="title">{{ title }}</h1>
+    </header>
 
-    <div class="text">
-      {{ content | safe }}
-    </div>
+    <section class="content">
+      <div class="text">
+        {{ content | safe }}
+      </div>
+    </section>
 
-    <div class="links">
-      <a href="/changelog/">
-        <span class="link-title">Changelog</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
+    <section class="index">
 
-      <a href="/projectMan/">
-        <span class="link-title">Project Management</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
+      <h2 class="section-title">Documentation Index</h2>
 
-      <a href="/designPatt/">
-        <span class="link-title">Design Pattern</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
+      <ul class="index-list">
+        <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="/dep-dev/">Development</a></li>
+          <li><a href="/contrib">Contribution</a></li>
+          <li><a href="/designPatt/">Design Pattern</a></li>
+          <li><a href="/navflow/">Navigation Flow</a></li>
+          <li><a href="/projectMan/">Project Management</a></li>
+          <li><a href="/atty/">Accessibility</a></li>
+          <li><a href="/schema/">Schema</a></li>
+          <li><a href="/site-policies/">Site Policies</a></li>
+          <li><a href="/misc/">Misc</a></li>
+      </ul>
 
-      <a href="/dep-dev/">
-        <span class="link-title">Development</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
-
-      <a href="/navflow/">
-        <span class="link-title">Navigation Flow</span>
-      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
-    </div>
-
-    <div class="links">
-      <a href="/atty/">
-        <span class="link-title">Accessibility</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
-
-      <a href="/schema/">
-        <span class="link-title">Schema</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
-
-      <a href="/site-policies/">
-        <span class="link-title">Site Policies</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
-    </div>
-
-    <div class="sub-trees">
-      <a href="/misc">
-        <span class="link-title">Misc.</span>
-        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></svg>
-      </a>
-    </div>
+    </section>
 
   </main>
 
