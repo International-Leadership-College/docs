@@ -181,11 +181,11 @@ ul {
   background: #fff;
   color: #111;
 
-  position: relative; 
+  position: relative;
 }
 
 .doc-links li.active::after {
-  content: "";
+  content: '';
   position: absolute;
 
   left: 50%;

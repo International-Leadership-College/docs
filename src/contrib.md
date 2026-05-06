@@ -2,6 +2,7 @@
 title: Contribution
 layout: layouts/doc.njk
 ---
+
 ## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Git Branching Strategy (Draft)
 
 When working in this repository, direct commits to the main branch must be avoided. All changes should be made through separate branches and integrated via a controlled review process rather than committing directly to main.
