@@ -304,7 +304,7 @@ For full reference, consult:
 [WCAG 2.1](https://www.w3.org/TR/wai-aria/){.link-special}
 [WCAG 2.1 guidelines (W3C)](https://www.w3.org/TR/wai-aria/){.link-special}
 
-Accessibility is treated as a core requirement of the project. The goal is to ensure that all users can navigate and interact with the website without barriers.
+**Accessibility** is treated as a core requirement of the project. The goal is to ensure that all users can navigate and interact with the website without barriers.
 
 The implementation follows a structured and practical approach to avoid unnecessary complexity while still meeting essential accessibility standards.
 
@@ -312,11 +312,11 @@ The implementation follows a structured and practical approach to avoid unnecess
 
 The implementation is guided by a set of constraints to maintain focus and efficiency.
 
-Accessibility work is approached incrementally. Effort is concentrated on real issues encountered during development rather than exploring edge cases or advanced patterns prematurely. More complex solutions, including the use of ARIA, are only introduced when native HTML cannot adequately meet accessibility requirements.
+**Accessibility work** is approached incrementally. Effort is concentrated on real issues encountered during development rather than exploring edge cases or advanced patterns prematurely. More complex solutions, including the use of **ARIA**, are only introduced when native HTML cannot adequately meet accessibility requirements.
 
-Automated tooling is used to support the process. The WAVE Accessibility Extension is used to identify common accessibility issues such as missing labels, contrast problems, and structural inconsistencies. However, automated results are treated as guidance rather than a complete validation of accessibility.
+Automated tooling is used to support the process. The **WAVE** Accessibility Extension is used to identify common accessibility issues such as missing labels, contrast problems, and structural inconsistencies. However, automated results are treated as guidance rather than a complete validation of accessibility.
 
-This accessibility section deserves its own dedicated space, where we explain fundamental semantic guidelines, different types of ARIA attributes, and accessibility compliance standards.
+This accessibility section deserves its own dedicated space, where we explain fundamental semantic guidelines, different types of **ARIA** attributes, and accessibility compliance standards.
 
 [Accessibility Guidelines](/atty/){.link-card}
 
@@ -334,7 +334,7 @@ Instead of writing repeated styles in every section, shared patterns are abstrac
 
 ### 3.2 Base Layer System
 
-The base layer is the foundation of all styling. It defines reusable rules that apply globally across the site.
+The **base layer** is the foundation of all styling. It defines reusable rules that apply globally across the site.
 
 Take a look at `# about.css` file.
 
@@ -418,7 +418,7 @@ These base classes should never contain page-specific styling. They are strictly
 
 Each page section is treated as a standalone component. Components are responsible for layout and structural design only, not global typography or reusable styling rules.
 
-A component typically uses a block-style naming convention such as `.about__intro`, `.about__research`, or `.about__cta`.
+A **component** typically uses a block-style naming convention such as `.about__intro`, `.about__research`, or `.about__cta`.
 
 ```html
 <section
@@ -441,9 +441,9 @@ The responsibility of a component is to define how content is arranged, not how 
 
 ### 3.4 Typography Rules
 
-Typography is never hardcoded inside individual components unless it is a rare exception.
+**Typography** is never hardcoded inside individual components unless it is a rare exception.
 
-Headings, paragraphs, and highlighted text must use the shared base classes whenever possible. This ensures consistency in font sizing, spacing, and hierarchy across all pages.
+**Headings, paragraphs, and highlighted text** must use the shared base classes whenever possible. This ensures consistency in font sizing, spacing, and hierarchy across all pages.
 
 If a component requires slight variation, it should extend a base class rather than redefining typography from scratch.
 
@@ -451,7 +451,7 @@ This prevents duplication of font rules and avoids inconsistencies between secti
 
 ### 3.5 Layout Rules
 
-Spacing between sections should be controlled using the .section class rather than repeated padding declarations in every component.
+Spacing between sections should be controlled using the section class rather than repeated padding declarations in every component.
 
 Flexbox utilities should be used for alignment instead of redefining display rules repeatedly.
 
@@ -459,7 +459,7 @@ Each component is responsible for its internal layout only. Global spacing and s
 
 ### 3.6 Naming Conventions
 
-All class names must be lowercase and use a consistent structured format.
+**All class names** must be lowercase and use a consistent structured format.
 
 Base classes remain simple and reusable, while component classes follow a block-style naming pattern with double underscores.
 
@@ -505,7 +505,7 @@ These are the required plugins/packages used for linter:
 - eslint-config-prettier
 - eslint-plugin-prettier
 
-These are the core **ESLint** engine and the plugins required for Vue support and **Prettier** integration.
+These are the core **ESLint** engine and the plugins required for **Vue support** and **Prettier** integration.
 
 This command scans the entire project and reports any violations of the configured rules, `npm run lint`
 
@@ -589,7 +589,7 @@ In the linter, these files are intentionally ignored as they are not part of the
 - `node_modules/` (dependencies)
 - `jquery-*.min.js` and `vue.esm-browser*.js` (minified vendor scripts)
 
-The dist folder is excluded because it contains compiled output generated by Vite. It is not source code and will be overwritten every time you build.
+The **dist folder** is excluded because it contains compiled output generated by Vite. It is not source code and will be overwritten every time you build.
 
 The node_modules folder is excluded because it contains external dependencies. These packages are not part of your codebase and should never be modified.
 
@@ -680,9 +680,9 @@ The system requires two development dependencies, `husky` and `lint-staged`.
 
 These are installed using, `npm install -D husky lint-staged`.
 
-After installation, Husky must be initialized, `npx husky init`. This creates a `.husky/` directory in the project root, which contains Git hook definitions.
+After installation, **Husky** must be initialized, `npx husky init`. This creates a `.husky/` directory in the project root, which contains Git hook definitions.
 
-A prepare script is added to package.json, `"prepare": "husky"`. This ensures that Husky is automatically installed when dependencies are installed, which is necessary when the project is cloned on a new machine.
+A prepare script is added to package.json, `"prepare": "husky"`. This ensures that **Husky** is automatically installed when dependencies are installed, which is necessary when the project is cloned on a new machine.
 
 The pre-commit hook is defined in `.husky/pre-commit`, and its contents are `npx lint-staged`. This means that every time a commit is attempted, the lint-staged tool is executed.
 
@@ -713,12 +713,12 @@ To support this, **ESLint** rules are adjusted so that this naming convention do
 
 ## 5. Dependency Management (Dependabot)
 
-The project uses Dependabot to automatically monitor and update project dependencies.
+The project uses **Dependabot** to automatically monitor and update project dependencies.
 
-Dependabot is a service provided by GitHub that scans the repository for dependency files (such as
+**Dependabot** is a service provided by GitHub that scans the repository for dependency files (such as
 `package.json`) and checks whether newer versions of those dependencies are available. When updates are found, it automatically creates pull requests with the proposed changes.
 
-Dependabot is configured using the following file,
+**Dependabot** is configured using the following file,
 `.github/dependabot.yml`. This file must be placed inside the `.github/` directory at the root of the repository. If the directory does not exist, it must be created manually.
 
 ```yml
@@ -740,7 +740,7 @@ updates:
 
 ### 5.1 Configuration
 
-The configuration defines how Dependabot behaves when scanning and updating dependencies.
+The **configuration** defines how Dependabot behaves when scanning and updating dependencies.
 
 The `version: 2` field specifies the configuration schema used by Dependabot.
 
@@ -793,7 +793,7 @@ node -v
 
 In this project, the expected version is v22.16.0. If you see a version number that is significantly different, the build might still work, but there is a risk of incompatibility. If the command is not recognized at all, Node is not installed and nothing else will work until that is fixed.
 
-All commands must be executed inside the root folder of the project. This is the folder that contains the `package.json` file. This file is extremely important because it defines everything the project depends on.
+All commands **must be executed** inside the root folder of the project. This is the folder that contains the `package.json` file. This file is extremely important because it defines everything the project depends on.
 
 If you are not in this directory, the next steps will fail because npm will not know what to install or build.
 
@@ -860,7 +860,7 @@ Each script is executed in order and is designed to be **idempotent**, meaning i
 
 ### 7.1 HTML Link Processing
 
-Last Update on 4/18/2026{.date}
+**Last Update on 4/18/2026**{.date}
 
 It scans every HTML file inside the dist/ directory and rewrites internal links so that they match the production server’s URL structure.
 
@@ -898,13 +898,13 @@ This step is not a link validator. It does not check whether routes exist or are
 
 ### 7.2 **Sitemap Generation**
 
-Last Update on 5/4/2026{.date}
+**Last Update on 5/4/2026**{.date}
 
 After link processing is completed, the system generates a sitemap.xml file inside the dist/ directory.
 
-The sitemap is built from a predefined set of routes that represent the public-facing structure of the website. These routes are defined at build time and reflect the intended navigation structure exposed to users and search engines.
+The **sitemap** is built from a predefined set of routes that represent the public-facing structure of the website. These routes are defined at build time and reflect the intended navigation structure exposed to users and search engines.
 
-The sitemap generator creates a clean `sitemap.xml` file inside `dist/`.
+The **sitemap generator** creates a clean `sitemap.xml` file inside `dist/`.
 
 It includes all public-facing routes such as:
 
@@ -918,7 +918,7 @@ All routes are normalized into “pretty URL” format, meaning file extensions 
 
 The final output is written as a standards-compliant XML sitemap (sitemap.xml) placed in the dist/ directory, making it ready for deployment without additional processing.
 
-The sitemap is primarily used for search engines and external auditing tools. It helps them understand the structure and hierarchy of the site for indexing purposes.
+The **sitemap** is **primarily used for** search engines and external auditing tools. It helps them understand the structure and hierarchy of the site for indexing purposes.
 
 It is not required for the site to function. If generation fails or is skipped, the website will still operate normally, but search engine visibility and structural discovery may be reduced.
 
@@ -930,17 +930,17 @@ Moved to "Contribution"{.date}
 
 Last Updated on 4/19/2026{.date}
 
-GitHub Actions is a built-in automation system provided by GitHub that allows workflows to run automatically based on repository events such as pushes, pull requests, or scheduled triggers.
+**GitHub Actions** is a built-in automation system provided by GitHub that allows workflows to run automatically based on repository events such as pushes, pull requests, or scheduled triggers.
 
 It is used in this project to automate the build process, enforce code quality checks, and generate deployable output without requiring manual execution on a local machine.
 
-A workflow in GitHub Actions is defined using a YAML file placed inside the .github/workflows/ directory. Each workflow consists of one or more jobs, and each job contains a series of steps that run in sequence on a virtual machine environment provided by GitHub (in this case, Ubuntu).
+A workflow in GitHub Actions is defined using a **YAML** file placed inside the .github/workflows/ directory. Each workflow consists of one or more jobs, and each job contains a series of steps that run in sequence on a virtual machine environment provided by GitHub (in this case, Ubuntu).
 
 Workflows are triggered by events. For example, the build workflow in this project runs automatically whenever code is pushed to the main branch or when a pull request is opened.
 
 ### 8.1 Current Build Workflow
 
-Last Updated on 4/19/2026{.date}
+**Last Updated on 4/19/2026**{.date}
 
 The main workflow used in this project is the build pipeline defined in `build.yml`.
 
@@ -1028,7 +1028,7 @@ Workflow chaining and advanced orchestration (such as separate validation or per
 
 ## 9. Google Material Icons
 
-All icons used on the website are sourced from <a href="" class="external_link">Google Material Icons</a>. For consistency across the site, maintainers should use icons from this library whenever possible.
+**All icons** used on the website are sourced from <a href="" class="external_link">Google Material Icons</a>. For consistency across the site, maintainers should use icons from this library whenever possible.
 
 These icons can be used by connecting to their Google API server, but this approach is discourged to reduce <a herf="" class="external_link"> Network Dependency Graph. </a>
 
@@ -1036,7 +1036,7 @@ Check the section explaining this optimization in details.
 
 [Network Dependency Graph](#network-dependency-graph){.link-card}
 
-Icons should be used by downloading the SVG files (\*.svg) or embedding them directly in HTML or CSS (e.g., using an SVG encoder). Prefer embedding SVGs directly in HTML, as browsers are highly optimized for rendering inline SVG content.
+**Icons** should be used by downloading the SVG files (\*.svg) or embedding them directly in HTML or CSS (e.g., using an SVG encoder). Prefer embedding SVGs directly in HTML, as browsers are highly optimized for rendering inline SVG content.
 
 <div class="caution">
 <img src="/assets/img/frame_exclamation.svg" />
@@ -1045,7 +1045,7 @@ Using them as files does not have any disadventage other than browser fetching t
 
 </div>
 
-These icons come in three flavors: **Outlined**, **Rounded**, and **Sharp**.
+These icons come in **three** flavors: **Outlined**, **Rounded**, and **Sharp**.
 
 The icons currently used across the site are all `Outlined`, with a default size of `24px`.
 
@@ -1137,9 +1137,9 @@ Additionally, local backups or mirrored copies of the repository may be maintain
 
 ### 10.1 Backup Schedule
 
-Backups should be performed regularly to ensure that the latest working state of the project is always recoverable.
+**Backups** should be performed regularly to ensure that the latest working state of the project is always recoverable.
 
-A backup is required in the following situations:
+A **backup** is required in the following situations:
 
 - After completing a meaningful set of changes or a feature implementation
 - Before merging major changes into the main branch
