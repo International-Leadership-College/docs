@@ -1,2 +1,2 @@
 - @mthtclone <morrg25@gmail.com>
-- @Janica-Max
+- @Janica-Max <nawnawlinn2@gmail.com>

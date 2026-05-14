@@ -48,7 +48,7 @@ For example:
 mthclone/2026-05-01-batch-refine-seo
 ```
 
-- `batch` - mulitple related changes ore tasks in one branch
+- `batch` - mulitple related changes or tasks in one branch
 - `single` - one isolated change or feature
 - `short-description` - concise, lowercase, hyphen-separated summary of the work
 
@@ -220,7 +220,7 @@ Rebase is allowed only in the following situations:
 
 - Before a branch is pushed to the remote repository
 - While actively developing locally on a feature branch
-- To incorporate the latest changes from main into your branc
+- To incorporate the latest changes from main into your branch
 
 **_It should not be used after a branch has been pushed and shared with others._**
 
