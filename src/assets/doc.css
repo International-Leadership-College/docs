@@ -492,17 +492,17 @@ p code {
 .link-special {
   display: inline-block;
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 12px;
   text-decoration: none;
   font-weight: 500;
   transition: all 0.2s ease;
   margin: 0.3rem;
   color: var(--color-text-primary) !important;
-  background: #2b2a2a;
+  background: #000000;
 }
 
 .link-special:hover {
-  box-shadow: var(--box-shadow-cls);
+  box-shadow: var(--box-shadow-pill);
   text-decoration: none !important;
 }
 
