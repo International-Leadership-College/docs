@@ -1,9 +1,39 @@
-Running the Doc site locally
+Some documentation is not included in the docs site, as we aim to keep the documentation site focused on development related to the college website.
+
+Refer to `DECISIONS.md` for archived architectural decisions.
+
+Refer to `MAINTAINERS.md` for the list of maintainers (this file is not role-specific or categorized).
+
+Refer to `TIMELINE.md` for a record of maintainer participation over time.
+
+---
+
+## Hosting Notice
+
+The documentation site is currently deployed on Vercel. While the repository is private, the deployed site is publicly accessible through the Vercel platform.
+
+If future maintainers decide to migrate the site to a college-managed server or any alternative hosting environment, the full migration process must be documented step-by-step.
+
+This includes (but is not limited to):
+
+- build and deployment configuration
+- environment variables and secrets
+- routing and base path configuration
+- domain and DNS setup (if applicable)
+- CI/CD or deployment workflow changes
+
+Any such migration must be recorded as a significant architectural decision in `DECISIONS.md`.
+
+The existing Vercel deployment should not be removed until the new deployment is fully functional and verified.
+
+---
+
+## Running the Doc site locally
 
 1. Clone the repository
 
 ```
-git clone https://github.com/mthtclone/docs.git
+git clone https://github.com/International-Leadership-College/docs.git
 cd docs
 ```
 

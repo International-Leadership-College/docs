@@ -1,20 +1,22 @@
-## Summary
+## What changed?
 
-Briefly describe what this PR changes.
+Briefly describe what this PR updates.
 
-## Type of Change
+## Why?
+
+Why is this change needed?
+
+## Type of change
 
 - [ ] New documentation
-- [ ] Update to existing documentation
+- [ ] Update existing documentation
 - [ ] Fix (typo, broken link, incorrect info)
-- [ ] Structural change (navigation, layout, etc.)
-
-## Details
-
-Explain the change in more detail if needed.
+- [ ] Structural change (navigation / layout)
+- [ ] Translation
+- [ ] Other (please describe)
 
 ## Checklist
 
 - [ ] Content is accurate and up to date
-- [ ] Links have been tested
-- [ ] Build passes locally (`npm run serve`)
+- [ ] Links work correctly
+- [ ] Changes render correctly in preview/build

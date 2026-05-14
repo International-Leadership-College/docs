@@ -926,10 +926,6 @@ The **sitemap** is **primarily used for** search engines and external auditing t
 
 It is not required for the site to function. If generation fails or is skipped, the website will still operate normally, but search engine visibility and structural discovery may be reduced.
 
-## x.x Crafting New Scripts
-
-Moved to "Contribution"{.date}
-
 ## 8. Github Actions
 
 Last Updated on 4/19/2026{.date}
