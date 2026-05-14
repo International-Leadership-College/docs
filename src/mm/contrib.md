@@ -4,6 +4,7 @@ lang: mm
 translationKey: setup
 layout: layouts/doc.njk
 ---
+
 ## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Git Branching Strategy (Draft)
 
 ယခု repository မှာ အလုပ်လုပ်တဲ့အခါ main branch ကို တိုက်ရိုက် commit လုပ်ခြင်းကို ရှောင်ကြဉ်ရပါမယ်။ ပြောင်းလဲမှုအားလုံးကို သီးခြား branch များဖြင့် ပြုလုပ်ပြီးမှ main branch သို့ တိုက်ရိုက် commit လုပ်မည့်အစား စစ်ဆေးအတည်ပြုမှု process မှတစ်ဆင့် ပေါင်းစည်းရပါမယ်။
@@ -18,35 +19,39 @@ Branch အသစ်မဖန်တီးမီ မိမိ၏ local main branch
 git checkout main
 git pull origin main
 ```
+
 သင်ဖန်တီးမည့် branch အသစ်သည် project ၏ နောက်ဆုံး stable commit မှ စတင်ထားရမည်ဖြစ်သည်။
 
 main branch သည် up to date ဖြစ်ကြောင်း သေချာစစ်ဆေးပြီးနောက် branch အသစ်တစ်ခု ဖန်တီးကာ ၎င်းသို့ switch လုပ်ပါ။
 
-*/Git branch name format နှင့်ပတ်သက်သော အချက်အလက်များကို အောက်ပါ section တွင် စစ်ဆေးပါ။
+\*/Git branch name format နှင့်ပတ်သက်သော အချက်အလက်များကို အောက်ပါ section တွင် စစ်ဆေးပါ။
 
 ```bash
 git checkout -b <branch-name>
 ```
-ထို့နောက် သင်သည် မှန်ကန်သော branch ပေါ်တွင် ရှိနေကြောင်းကို စစ်ဆေးပါ။ လက်ရှိအသုံးပြုနေသော active branch ကို * သင်္ကေတဖြင့် ဖော်ပြထားမည်ဖြစ်သည်။
+
+ထို့နောက် သင်သည် မှန်ကန်သော branch ပေါ်တွင် ရှိနေကြောင်းကို စစ်ဆေးပါ။ လက်ရှိအသုံးပြုနေသော active branch ကို \* သင်္ကေတဖြင့် ဖော်ပြထားမည်ဖြစ်သည်။
 
 ```bash
 git branch
 ```
+
 #### Branching Naming Convention
 
 ဖန်တီးထားသော branch များအားလုံးသည် အောက်ပါ format ကို လိုက်နာရပါမည်။
 
 <maintainer-name>/<YYYY-MM-DD>-<batch|single>-<short-description>
+
 ```
 ဥပမာ-
 
 mthclone/2026-05-01-batch-refine-seo
 ```
+
 - `batch` - ဆက်စပ်နေသော changes သို့မဟုတ် tasks အများအပြားကို branch တစ်ခုတည်းတွင် ပြုလုပ်ခြင်း။
 - `single` - သီးခြားခွဲထားသော change သို့မဟုတ် feature တစ်ခု။
-- `short-description` - လုပ်ဆောင်မှုကို အကျဉ်းချုပ်ဖော်ပြထားသော၊ lowercase အသုံးပြုထားပြီး hyphen 
-( - )ဖြင့် ခွဲထားသော summary ဖြစ်ရမည်။
-
+- `short-description` - လုပ်ဆောင်မှုကို အကျဉ်းချုပ်ဖော်ပြထားသော၊ lowercase အသုံးပြုထားပြီး hyphen
+  ( - )ဖြင့် ခွဲထားသော summary ဖြစ်ရမည်။
 
 ### 1.2 <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Pushing Branches, Pull Requests, and Merge Rules
 
@@ -57,6 +62,7 @@ branch တစ်ခုတွင် လုပ်ဆောင်မှုမျာ
 ```bash
 git push -u origin <branch-name>
 ```
+
 push ပြုလုပ်ပီးနောက်-
 
 - main ကို target ထားသော Pull Request (PR) တစ်ခုကို ဖွင့်ပါ
@@ -71,6 +77,7 @@ push ပြုလုပ်ပီးနောက်-
 </div>
 
 2. Automated tests သို့မဟုတ် build checks မအောင်မြင်ပါက
+
 - PR ကို merge မလုပ်ရပါ
 - ပြဿနာကို တူညီသော branch ပေါ်တွင် local အနေဖြင့် ပြင်ဆင်ပါ
 - ပြင်ဆင်ချက်ကို commit လုပ်ပြီး ပြန်လည် push လုပ်ပါ
@@ -80,11 +87,13 @@ build failure ကို ပြန်လည်ပြင်ဆင်ထားသ�
 ```bash
 git commit -m "build_fix: resolve build failure in SEO module"
 ```
+
 Build check အောင်မြင်ပြီးမှသာ update commit ကို push လုပ်ရပါမည်။
 
 ```bash
 git push -u origin <branch-name>
 ```
+
 ### 1.3 <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Merge Strategy
 
 main branch သို့ changes များအားလုံးကို ထည့်သွင်းရာတွင် stable ဖြစ်ပြီး production-ready codebase ကို ထိန်းသိမ်းနိုင်ရန် consistent နှင့် controlled merge process ကို လိုက်နာရပါမည်။ Repository တွင် Pull Request အခြေခံ merge workflow ကို အသုံးပြုထားပြီး integration အားလုံးကို လက်ခံမီ review ပြုလုပ်ရမည်ဖြစ်သည်။
@@ -122,6 +131,7 @@ git rebase -i main
 ```bash
 git push --force
 ```
+
 အစပိုင်းတွင် commit history ကို ပိုမိုရှင်းလင်းစေသည်ဟု ထင်ရနိုင်သည်။ သို့သော် ဤလုပ်ဆောင်မှုသည် အခြား maintainers များက already pull သို့မဟုတ် review လုပ်ပြီးသား commit history ကို ပြန်လည်ရေးသားလိုက်ခြင်းဖြစ်သည်။
 
 သို့သော်လည်း ဤအရာများကြောင့် အောက်ပါပြဿနာများ ဖြစ်ပေါ်လာနိုင်သည်။
@@ -155,6 +165,7 @@ Interactive rebase ပြုလုပ်ပြီးနောက်တွင် 
 git rebase -i main
 git push --force
 ```
+
 ထိုအခြေအနေကြောင့် original commits D - E - F များသည် local အတွင်းတွင် ပျက်သွားသလိုဖြစ်ပြီး၊ ၎င်းတို့အစား ပြန်လည်ရေးသားထားသော commits အသစ် D' - E' - F' များကို ဖန်တီးလိုက်ခြင်းဖြစ်သည်။
 
 <img src="/assets/img/git_branch2.png" style="width: 100%; border: 2px solid red;"/>
@@ -267,7 +278,7 @@ Pipeline ကို extend လုပ်ရာတွင် performance နှင�
 - Disk operations များသည် expensive ဖြစ်သောကြောင့် files များကို မလိုအပ်ဘဲ read/write မလုပ်ပါနှင့်။ content ကို write မလုပ်မီ နှိုင်းယှဉ်စစ်ဆေးပါ။ ဖြစ်နိုင်ပါက batch operations များကို အသုံးပြုပါ။
 - Files များကို အမြဲတမ်း safe ဖြစ်အောင်ရေးသားပါ။ temporary file တစ်ခုထဲသို့ရေးပြီး အောင်မြင်ပြီးမှသာ original file ကို replace လုပ်ပါ။ ဤနည်းသည် crash သို့မဟုတ် interruption ဖြစ်ပါက file corruption မဖြစ်စေရန် ကာကွယ်ပေးသည်။
 - Script တစ်ခုကို အကြိမ်ကြိမ် run လုပ်လျှင် ပထမဆုံး successful run ပြီးနောက် result သည် မပြောင်းလဲသင့်ပါ။
-- Scripts များကို sequential အတိုင်း (1_, 2_, 3_ စသည်ဖြင့်) နာမည်ပေးပြီး 0_startup.py ထဲသို့ ထည့်ပါ။
+- Scripts များကို sequential အတိုင်း (1*, 2*, 3\_ စသည်ဖြင့်) နာမည်ပေးပြီး 0_startup.py ထဲသို့ ထည့်ပါ။
 - Failure ဖြစ်ပါက pipeline ကို ချက်ချင်းရပ်တန့်စေရမည်။
 
 #### နောက်ထပ်ဖတ်ရှုရန်
@@ -275,6 +286,3 @@ Pipeline ကို extend လုပ်ရာတွင် performance နှင�
 [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single-responsibility_principle){.link-special}
 [Atomic file write concept](https://en.wikipedia.org/wiki/Atomic_commit#File_systems){.link-special}
 [Idempotence in computing](https://en.wikipedia.org/wiki/Idempotence){.link-special}
-
-
-

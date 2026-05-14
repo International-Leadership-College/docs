@@ -1,9 +1,11 @@
 ---
 title: Contribution
+lang: en
+translationKey: setup
 layout: layouts/doc.njk
 ---
 
-## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Git Branching Strategy (Draft)
+## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> 1. Git Branching Strategy (Draft)
 
 When working in this repository, direct commits to the main branch must be avoided. All changes should be made through separate branches and integrated via a controlled review process rather than committing directly to main.
 
@@ -48,11 +50,11 @@ For example:
 mthclone/2026-05-01-batch-refine-seo
 ```
 
-- `batch` - mulitple related changes or tasks in one branch
+- `batch` - mulitple related changes ore tasks in one branch
 - `single` - one isolated change or feature
 - `short-description` - concise, lowercase, hyphen-separated summary of the work
 
-### 1.2 <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Pushing Branches, Pull Requests, and Merge Rules
+### <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> 1.2 Pushing Branches, Pull Requests, and Merge Rules
 
 Once work on a branch is ready (or at an intermediate checkpoint), it must be pushed to the remote repository and go through a formal review process before merging into `main`.
 
@@ -93,7 +95,7 @@ ONLY after the build check passes, push the update commit:
 git push -u origin <branch-name>
 ```
 
-### 1.3 <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Merge Strategy
+### <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> 1.3 Merge Strategy
 
 All changes into main must follow a consistent and controlled merge process to maintain a stable, production-ready codebase. The repository uses a Pull Request–based merge workflow, where all integrations are reviewed before being accepted.
 
@@ -220,7 +222,7 @@ Rebase is allowed only in the following situations:
 
 - Before a branch is pushed to the remote repository
 - While actively developing locally on a feature branch
-- To incorporate the latest changes from main into your branch
+- To incorporate the latest changes from main into your branc
 
 **_It should not be used after a branch has been pushed and shared with others._**
 
@@ -271,6 +273,12 @@ Rebase is also useful for maintaining a clear logical progression of work. Inste
 
 ## 2. Crafting New Scripts
 
+Last Updated on /5/09/2026{.date}
+
+This section is related to **Post Processing**. Cross reference this section to better understand the rules.
+
+[Post Processing](http://docs-one-lac.vercel.app/dep-dev/#7.-post-processing){.link-card}
+
 When extending the pipeline, follow these principles to maintain performance and reliability:
 
 - Each script should do one task only. Avoid combining unrelated logic.
@@ -293,3 +301,30 @@ When extending the pipeline, follow these principles to maintain performance and
 [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single-responsibility_principle){.link-special}
 [Atomic file write concept](https://en.wikipedia.org/wiki/Atomic_commit#File_systems){.link-special}
 [Idempotence in computing](https://en.wikipedia.org/wiki/Idempotence){.link-special}
+
+## 3. Frontend
+
+If you are contributing only to the frontend, please review the following sections in the **Development page** carefully:
+
+1. Accessibility
+2. CSS Styling Guidelines
+3. UI Rules
+
+You should also have a basic understanding of the Vue framework, as it is used for progressive enhancement across the site. For example, the navigation bar and footer are reusable Vue components that are rendered as static HTML during the build process.
+
+<div class="caution">
+<img src="/assets/img/frame_exclamation.svg" />
+
+If you plan to introduce a new framework in the future, please evaluate its architecture and ecosystem carefully before making a decision. For instance, frameworks like Next.js are not well-suited for this type of project, since the website is primarily a large static site and does not require a full single-page application (SPA) architecture. Additionally, Next.js is closely tied to specific deployment workflows, which may introduce unnecessary complexity and external dependencies for hosting a site of this nature.
+
+</div>
+
+There are no strict rules for how to design or build a user interface. However, it is beneficial to be familiar with basic UX principles when crafting usable interfaces. It is easy to assume that a UI is “good enough” or “obvious” from the perspective of the developer. In practice, this can introduce bias, making it difficult to evaluate the interface from the perspective of a first-time or unfamiliar user.
+
+To mitigate this, avoid relying on intuition alone when making design decisions. Instead, consider how a user with no prior context would interpret layout, navigation, and interaction patterns.
+
+Some common pitfalls include unclear hierarchy, ambiguous button labels, and interactions that depend on prior knowledge of the system. These issues are often invisible to developers because they become familiar with the interface over time.
+
+When in doubt, prefer clarity over cleverness. Interfaces should communicate intent without requiring explanation. Consistency across pages is also important, as repeated patterns reduce cognitive load and improve usability.
+
+Where possible, review changes with a “fresh user” mindset, or ask someone unfamiliar with the system to test the flow. Small adjustments based on this perspective often significantly improve overall usability.

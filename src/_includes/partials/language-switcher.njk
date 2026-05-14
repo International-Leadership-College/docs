@@ -1,0 +1,16 @@
+<div class="language-switcher">
+    {% set currentPath = page.url %}
+    {% set currentLang = lang or 'en' %}
+
+    {% set parts = currentPath.split('/') %}
+{% set cleanParts = parts.slice(2) %}
+{% set cleanPath = '/' + cleanParts.join('/') %}
+
+  <a href="/en{{ cleanPath }}" class="{% if currentLang == 'en' %}active{% endif %}">
+    EN
+  </a>
+
+  <a href="/mm{{ cleanPath }}" class="{% if currentLang == 'mm' %}active{% endif %}">
+    MM
+  </a>
+</div>

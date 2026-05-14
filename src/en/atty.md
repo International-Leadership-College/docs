@@ -1,5 +1,7 @@
 ---
 layout: layouts/doc.njk
+lang: en
+translationKey: setup
 title: Accessibility
 ---
 

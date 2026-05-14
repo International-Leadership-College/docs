@@ -1,5 +1,7 @@
 ---
 title: Site Policies
+lang: en
+translationKey: setup
 layout: layouts/doc.njk
 ---
 

@@ -1,5 +1,7 @@
 ---
 title: Navigation Flow
+lang: en
+translationKey: setup
 layout: layouts/doc.njk
 ---
 

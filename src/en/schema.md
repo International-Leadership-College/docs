@@ -1,5 +1,7 @@
 ---
 title: Site-Wide Structured Data Architecture for International Leadership Collège (Draft)
+lang: en
+translationKey: setup
 layout: layouts/doc.njk
 ---
 

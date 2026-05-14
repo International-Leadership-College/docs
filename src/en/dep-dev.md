@@ -1,11 +1,11 @@
 ---
 layout: layouts/doc.njk
+lang: en
+translationKey: setup
 title: Development
 ---
 
-# Performance and Optimization
-
-## 1. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Network Dependency Graph (Draft)
+## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> 1. Network Dependency Graph
 
 **The Network Dependency Graph** represents the full chain of resources required for a webpage to load and render, including all direct and indirect network requests made during the initial page load. <span class="tag k"></span> This includes HTML, CSS, JavaScript, fonts, images, third-party scripts, and any additional assets that are fetched as a result of those initial resources executing.
 
@@ -322,7 +322,11 @@ This accessibility section deserves its own dedicated space, where we explain fu
 
 ## 3. CSS Styling Guidelines
 
+Last Updated on 5/09/2026{.date}
+
 This section defines the styling system used across the project. It establishes how structure, typography, layout, and reusable patterns should be handled to keep the codebase consistent, scalable, and easy to maintain.
+
+As a readers' note, it is not mandatory to follow these guidelines as it can be, understandably, tedious and restrictive to follow in prototyping or initial development. However, they can be useful when you are crafting pages with repeating patterns, optimizing CSS or improving scalability.{.highlight}
 
 ### 3.1 Styling Philosophy
 
@@ -775,7 +779,7 @@ For additional configuration options and advanced usage, refer to the documentat
 
 [Official Dependabot Documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file){.link-special}
 
-## 6. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Vite Bundling
+## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> 6. Vite Bundling
 
 The build system uses Vite strictly as a **bundler**. That means it takes your raw project files and turns them into a final, optimized version that a browser can load efficiently.
 
@@ -860,7 +864,7 @@ Each script is executed in order and is designed to be **idempotent**, meaning i
 
 ### 7.1 HTML Link Processing
 
-**Last Update on 4/18/2026**{.date}
+Last Update on 4/18/2026{.date}
 
 It scans every HTML file inside the dist/ directory and rewrites internal links so that they match the production server’s URL structure.
 
@@ -898,7 +902,7 @@ This step is not a link validator. It does not check whether routes exist or are
 
 ### 7.2 **Sitemap Generation**
 
-**Last Update on 5/4/2026**{.date}
+Last Update on 5/4/2026{.date}
 
 After link processing is completed, the system generates a sitemap.xml file inside the dist/ directory.
 
@@ -940,7 +944,7 @@ Workflows are triggered by events. For example, the build workflow in this proje
 
 ### 8.1 Current Build Workflow
 
-**Last Updated on 4/19/2026**{.date}
+Last Updated on 4/19/2026{.date}
 
 The main workflow used in this project is the build pipeline defined in `build.yml`.
 
@@ -1034,7 +1038,7 @@ These icons can be used by connecting to their Google API server, but this appro
 
 Check the section explaining this optimization in details.
 
-[Network Dependency Graph](#network-dependency-graph){.link-card}
+[Network Dependency Graph](<#1.-network-dependency-graph-(draft)>){.link-card}
 
 **Icons** should be used by downloading the SVG files (\*.svg) or embedding them directly in HTML or CSS (e.g., using an SVG encoder). Prefer embedding SVGs directly in HTML, as browsers are highly optimized for rendering inline SVG content.
 
@@ -1104,7 +1108,7 @@ Under no circumstances should custom icons be created, modified, or substituted 
 
 </div>
 
-## 10. <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> Backup
+## <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> 10. Backup
 
 It is important to note that build artifacts (build bundles and generated output files hosted on the server) are not intended to be backed up. These files are optimized, minified, and automatically generated during the build process.
 

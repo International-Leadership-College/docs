@@ -1,5 +1,7 @@
 ---
 title: Misc
+lang: en
+translationKey: setup
 layout: layouts/doc.njk
 ---
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,49 +13,53 @@
 <body>
   <div id="backdrop"></div>
 
-  <div class="doc-links">
-    <ul>
-      <li class="{% if page.url == '/changelog/' %}active{% endif %}">
-  <a href="/changelog/">Changelog</a>
-</li>
-
-<li class="{% if page.url == '/dep-dev/' %}active{% endif %}">
-  <a href="/dep-dev/">Development</a>
-</li>
-
-<li class="{% if page.url == '/contrib/' %}active{% endif %}">
-  <a href="/contrib/">Contribution</a>
-</li>
-
-<li class="{% if page.url == '/designPatt/' %}active{% endif %}">
-  <a href="/designPatt/">Design Pattern</a>
-</li>
-
-<li class="{% if page.url == '/navflow/' %}active{% endif %}">
-  <a href="/navflow/">Navigation Flow</a>
-</li>
-
-<li class="{% if page.url == '/projectMan/' %}active{% endif %}">
-  <a href="/projectMan/">Project Management</a>
-</li>
-
-<li class="{% if page.url == '/atty/' %}active{% endif %}">
-  <a href="/atty/">Accessibility</a>
-</li>
-
-<li class="{% if page.url == '/schema/' %}active{% endif %}">
-  <a href="/schema/">Schema</a>
-</li>
-
-<li class="{% if page.url == '/site-policies/' %}active{% endif %}">
-  <a href="/site-policies/">Site Policies</a>
-</li>
-
-<li class="{% if page.url == '/misc/' %}active{% endif %}">
-  <a href="/misc/">Misc</a>
-</li>
-    </ul>
+  <div class="top-bar">
+    {% include "partials/language-switcher.njk" %}
   </div>
+
+  {% set currentLang = lang or 'en' %}
+
+  <div class="doc-links">
+  <ul>
+
+    <li class="{% if page.url == '/' + currentLang + '/changelog/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/changelog/">Changelog</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/dep-dev/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/dep-dev/">Development</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/contrib/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/contrib/">Contribution</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/designPatt/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/designPatt/">Design Pattern</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/navflow/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/navflow/">Navigation Flow</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/atty/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/atty/">Accessibility</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/schema/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/schema/">Schema</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/site-policies/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/site-policies/">Site Policies</a>
+    </li>
+
+    <li class="{% if page.url == '/' + currentLang + '/misc/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/misc/">Misc</a>
+    </li>
+
+  </ul>
+</div>
 
   <div class="doc-page">
     <aside class="right-sidebar">
