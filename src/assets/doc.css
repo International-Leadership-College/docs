@@ -682,7 +682,6 @@ p code {
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* active state */
 .language-switcher a.active {
   background: #ffffff;
   color: #111;

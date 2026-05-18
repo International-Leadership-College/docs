@@ -34,6 +34,10 @@
       <a href="/{{ currentLang }}/designPatt/">Design Pattern</a>
     </li>
 
+    <li class="{% if page.url == '/' + currentLang + '/schema/' %}active{% endif %}">
+      <a href="/{{ currentLang }}/security/">Security</a>
+    </li>
+
     <li class="{% if page.url == '/' + currentLang + '/navflow/' %}active{% endif %}">
       <a href="/{{ currentLang }}/navflow/">Navigation Flow</a>
     </li>

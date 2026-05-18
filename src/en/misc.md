@@ -39,7 +39,7 @@ Copy this generic HTML template when creating new pages.
       property="og:description"
       content="Start your application to International Leadership Collège. Learn about requirements, deadlines, and how to apply."
     />
-    <meta property="og:image" content="https://ilu.edu.mm/img/og-image.jpg" />
+    <meta property="og:image" content="https://ilu.edu.mm/img/*.jpg" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://ilu.edu.mm/#" />
@@ -71,11 +71,11 @@ Copy this generic HTML template when creating new pages.
     <link rel="stylesheet" href="/src/assets/global.css" />
     <link
       rel="preload"
-      href="/src/assets/admission.css"
+      href="/src/assets/*.css"
       as="style"
       onload="this.rel = 'stylesheet'"
     />
-    <link rel="preload" href="./assets/apply_resp.css" />
+    <link rel="preload" href="./assets/*_resp.css" />
 
     <link rel="icon" href="/img/favicon.png" type="image/png" />
     <title>placehold. | International Leadership Collège</title>

@@ -5,6 +5,12 @@ translationKey: setup
 layout: layouts/doc.njk
 ---
 
+<div class="note">
+<img src="/assets/img/notes.svg" />
+<p>The JSON-LD data is stored on a <a href="https://github.com/International-Leadership-College/json-ld">separate repository</a>.</p>     
+<p>Please treat it as a backup source and ensure it is updated accordingly whenever changes are made.</p>
+</div>
+
 This document defines the structured data (JSON-LD) architecture used across the International Leadership Collège website. Its purpose is to ensure that every page contributes to a single, consistent, machine-readable knowledge graph that search engines (especially Google) can interpret as one coherent institutional entity rather than isolated pages.
 
 The goal of this system is not only SEO compliance, but entity consolidation so that International Leadership Collège is understood by search engines as a single authoritative organization with clearly connected web properties, locations, and informational pages.

@@ -5,4 +5,4 @@ translationKey: setup
 layout: layouts/doc.njk
 ---
 
-## 1. Interface Design Rules
+_A cat slips by and eats up all the content._

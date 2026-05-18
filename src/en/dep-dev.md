@@ -1026,7 +1026,7 @@ Workflow chaining and advanced orchestration (such as separate validation or per
 
 </div>
 
-## 9. Google Material Icons
+## 9. Iconography
 
 **All icons** used on the website are sourced from <a href="" class="external_link">Google Material Icons</a>. For consistency across the site, maintainers should use icons from this library whenever possible.
 
