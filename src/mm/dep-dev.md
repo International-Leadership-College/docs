@@ -41,9 +41,9 @@ Network Dependency Graph ကို optimize လုပ်ခြင်းဆို
 
 ထို့အပြင် redundant သို့မဟုတ် duplicated dependencies များကို ရှောင်ရှားရန်လည်း အရေးကြီးသည်။ အကြောင်းမှာ repeated imports များ သို့မဟုတ် overlapping libraries များသည် functional benefit မပေးဘဲ graph ကို artificial အနေဖြင့် ကြီးထွားစေပြီး network overhead ကို တိုးလာစေနိုင်သောကြောင့်ဖြစ်သည်။ <span class="tag x"></span>
 
-[အရေးကြီးသော Rendering လုပ်ငန်းစဉ်လမ်းကြောင်း](https://web.dev/articles/critical-rendering-path){.link-special} 
+[အရေးကြီးသော Rendering လုပ်ငန်းစဉ်လမ်းကြောင်း](https://web.dev/articles/critical-rendering-path){.link-special}
 [Rendering ကို တားဆီးနေသော resources များကို ဖယ်ရှားခြင်း](https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources){.link-special}
-[Lazy Loading](https://web.dev/articles/browser-level-image-lazy-loading){.link-special} 
+[Lazy Loading](https://web.dev/articles/browser-level-image-lazy-loading){.link-special}
 [Code ခွဲထုတ်ခြင်း](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting){.link-special}
 
 #### Lazy Loading
@@ -59,6 +59,7 @@ Images အတွက် modern browsers များတွင် loading="lazy" a
 ```html
 <img src="/images/example.jpg" loading="lazy" alt="Example image" />
 ```
+
 ဤသည်မှာ image ကို viewport ထဲသို့ ဝင်ရောက်ရန် နီးကပ်လာသည်အထိ browser ကို request မလုပ်ရန် ပြောခြင်းဖြစ်သည်။ ၎င်းသည် JavaScript မလိုအပ်ဘဲ browser ၏ rendering engine နှင့် တိုက်ရိုက်ပေါင်းစပ်အသုံးပြုနိုင်သောကြောင့် lazy loading ၏ အလွယ်ဆုံးနှင့် အထိရောက်ဆုံးပုံစံဖြစ်သည်။
 
 Lazy loading ကို UI elements များအတွက်လည်း များစွာအသုံးပြုသည်။ ဥပမာအားဖြင့် ချက်ချင်းမမြင်ရသေးသော သို့မဟုတ် ချက်ချင်းမလိုအပ်သေးသော modals, secondary panels, သို့မဟုတ် feature များစွာပါဝင်သော sections များဖြစ်သည်။ ၎င်းတို့ကို user က အမှန်တကယ် trigger လုပ်မှသာ fetch သို့မဟုတ် initialize လုပ်သည်။
@@ -69,6 +70,7 @@ button.addEventListener('click', async () => {
   module.init();
 });
 ```
+
 This pattern ensures that the resource does not participate in the initial dependency graph and is only introduced when needed.
 
 However, lazy loading must be used deliberately. If too many resources are deferred without structure, the application can feel responsive initially but become inconsistent during interaction as multiple hidden requests fire at once. <span class="tag x"></span> This often results in sudden network spikes or delayed responses when users engage with features for the first time.
@@ -193,6 +195,7 @@ Network perspective မှကြည့်လျှင် preconnect သည် gr
 ```html
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 ```
+
 ဤနည်းလမ်းသည် preconnect ထက် စွမ်းအားနည်းသော်လည်း resource အသုံးပြုမှုအနေဖြင့်လည်း ပိုမိုပေါ့ပါးသည်။ Initial lookup delays ကို လျှော့ချလိုသော်လည်း overhead ကို အနည်းဆုံးထားလိုသည့်အခြေအနေများတွင် အသုံးဝင်သည်။ <span class="tag k"></span>
 
 ### Rendering ကို တားဆီးသော CSS
@@ -282,4 +285,3 @@ app.91bd44.js
 File name ပြောင်းလဲသွားသည့်အခါ browser သည် ၎င်းကို resource အသစ်တစ်ခုအဖြစ် လုံးဝသတ်မှတ်သည်၊ long-term caching enabled ဖြစ်နေသော်လည်း အတူတူပင်ဖြစ်သည်။ ၎င်းကြောင့် stale သို့မဟုတ် broken assets များကို serve လုပ်မိမည့်အန္တရာယ်မရှိဘဲ aggressive caching rules များကို အသုံးပြုနိုင်သည်။
 
 </div>
-

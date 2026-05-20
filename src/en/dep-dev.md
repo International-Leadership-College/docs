@@ -43,7 +43,7 @@ It is also important to avoid redundant or duplicated dependencies, as repeated 
 
 [Critical Rendering Path](https://web.dev/articles/critical-rendering-path){.link-special} [Eliminate render-blocking resources](https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources){.link-special}
 
-[Lazy Loading](https://web.dev/articles/browser-level-image-lazy-loading){.link-special} 
+[Lazy Loading](https://web.dev/articles/browser-level-image-lazy-loading){.link-special}
 [Code Splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting){.link-special}
 
 #### Lazy Loading
