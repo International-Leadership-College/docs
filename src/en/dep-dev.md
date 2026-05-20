@@ -43,7 +43,8 @@ It is also important to avoid redundant or duplicated dependencies, as repeated 
 
 [Critical Rendering Path](https://web.dev/articles/critical-rendering-path){.link-special} [Eliminate render-blocking resources](https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources){.link-special}
 
-[Lazy Loading](https://web.dev/articles/browser-level-image-lazy-loading){.link-special} [Code Splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting){.link-special}
+[Lazy Loading](https://web.dev/articles/browser-level-image-lazy-loading){.link-special} 
+[Code Splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting){.link-special}
 
 #### Lazy Loading
 
@@ -226,7 +227,7 @@ This helps reduce discovery delay, but it does not remove the blocking nature of
 
 #### <img src="/assets/img/asterisk.svg" alt="" class="heading-icon" /> HTTP Caching
 
-HTTP caching is a mechanism that allows the browser to store and reuse previously downloaded resources instead of requesting them again from the server. <span class="tag k"></span> In the context of the Network Dependency Graph, caching effectively collapses previously traversed nodes on repeat visits, meaning the graph does not need to be rebuilt from scratch every time a user returns to a page.
+**HTTP caching** is a mechanism that allows the browser to store and reuse previously downloaded resources instead of requesting them again from the server. <span class="tag k"></span> In the context of the Network Dependency Graph, caching effectively collapses previously traversed nodes on repeat visits, meaning the graph does not need to be rebuilt from scratch every time a user returns to a page.
 
 Instead of treating every page load as a full network traversal, caching introduces the concept of reused dependencies, where assets such as JavaScript bundles, stylesheets, fonts, and images can be served directly from local storage. This significantly reduces latency, server load, and total network transfer cost, especially for assets that do not change frequently.
 
@@ -281,7 +282,7 @@ app.3f91c2.js
 app.91bd44.js
 ```
 
-When the filename changes, the browser treats it as a completely new resource, even if long-term caching is enabled. This allows aggressive caching rules without risking stale or broken assets being served
+When the filename changes, the browser treats it as a completely new resource, even if long-term caching is enabled. This allows aggressive caching rules without risking stale or broken assets being served.
 
 </div>
 
