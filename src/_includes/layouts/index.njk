@@ -12,7 +12,7 @@
 
   <main class="page">
 
-    <header class="header">
+    {# <header class="header">
       <h1 class="title">{{ title }}</h1>
     </header>
 
@@ -20,7 +20,7 @@
       <div class="text">
         {{ content | safe }}
       </div>
-    </section>
+    </section> #}
 
     <section class="index">
 
@@ -39,6 +39,37 @@
       </ul>
 
     </section>
+
+    <div class="notice">
+      <h2>Hosting Notice</h2>
+
+      <p>
+        The documentation site is currently deployed on Vercel. While the repository is private, the deployed site is publicly accessible through the Vercel platform.
+      </p>
+
+      <p>
+        If future maintainers decide to migrate the site to a college-managed server or any alternative hosting environment, the full migration process must be documented step-by-step.
+      </p>
+
+      <p>This includes (but is not limited to):</p>
+
+      <ul>
+        <li>Build and deployment configuration</li>
+        <li>Environment variables and secrets</li>
+        <li>Routing and base path configuration</li>
+        <li>Domain and DNS setup (if applicable)</li>
+        <li>CI/CD or deployment workflow changes</li>
+      </ul>
+
+      <p>
+        Any such migration must be recorded as a significant architectural decision in <code>DECISIONS.md</code>.
+      </p>
+
+      <p>
+        The existing Vercel deployment should not be removed until the new deployment is fully functional and verified.
+      </p>
+    </div>
+
 
   </main>
 
