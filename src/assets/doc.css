@@ -201,10 +201,46 @@ ul {
 }
 
 .markdown-content {
+  position: relative;
   padding: 32px 40px;
   min-width: 0;
-  background-color: #a5a5a52e;
   border-radius: 30px;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* optional base tint */
+  background: rgba(165, 165, 165, 0.18);
+}
+
+/* glass blur + distortion layer */
+.markdown-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  filter: url(#glass-distortion);
+  -webkit-filter: url(#glass-distortion);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* subtle inner sheen (optional but part of “glass” feel) */
+.markdown-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.25);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* keep real content above glass layers */
+.markdown-content > * {
+  position: relative;
+  z-index: 1;
 }
 
 .content-desc {
@@ -299,10 +335,20 @@ p code {
   font-size: 13px;
   display: block;
   line-height: 1.4;
+
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
 .toc a:hover {
-  color: #f97316;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: translateX(4px);
 }
 
 .toc a[data-level='h2'] {
@@ -326,7 +372,6 @@ p code {
   margin-left: 30px;
   padding-left: 10px;
   padding-bottom: 8px;
-  border-left: 1px solid var(--color-text-muted);
   opacity: 0.85;
 }
 
